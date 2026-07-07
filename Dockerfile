@@ -12,12 +12,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ENV UV_PYTHON_DOWNLOADS=0
 
 WORKDIR /build
-RUN --mount=type=cache,target=/root/.cache/uv \
+RUN --mount=type=cache,id=s/7ab3ce93-0fb2-4441-93b6-b52b8b722639-/root/.cache/uv,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv sync --frozen --no-install-project --no-dev
 ADD . /build
-RUN --mount=type=cache,target=/root/.cache/uv \
+RUN --mount=type=cache,id=s/7ab3ce93-0fb2-4441-93b6-b52b8b722639-/root/.cache/uv,target=/root/.cache/uv \
     uv sync --frozen --no-dev
 
 
